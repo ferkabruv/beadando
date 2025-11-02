@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1><%= title %></h1>
+
+  <div class="form-container">
+    <% if (typeof laptop !== 'undefined' && laptop) { %>
+      <h2>🎨 Laptop módosítása</h2>
+      <form action="/update-laptop" method="POST">
+        <input type="hidden" name="id" value="<%= laptop.id %>">
+        <label>Modell: <input type="text" name="model" value="<%= laptop.model %>" required></label><br>
+        <label>Gyártó: <input type="text" name="manufacturer" value="<%= laptop.manufacturer %>" required></label><br>
+        <label>Processzor (CPU): <input type="text" name="cpu" value="<%= laptop.cpu %>" required></label><br>
+        <label>RAM (GB): <input type="number" name="ram_gb" value="<%= laptop.ram_gb %>" required></label><br>
+        <label>Tárhely (GB): <input type="number" name="storage_gb" value="<%= laptop.storage_gb %>" required></label><br>
+        <label><input type="checkbox" name="has_gpu" <%= laptop.has_gpu ? 'checked' : '' %>> Dedikált GPU</label><br>
+        <label>Megjelenés dátuma: 
+          <input type="date" name="release_date" value="<%= laptop.release_date ? new Date(laptop.release_date).toISOString().split('T')[0] : '' %>">
+        </label><br>
+        <label>Leírás: <textarea name="description"><%= laptop.description %></textarea></label><br>
+        <button type="submit">💾 Mentés</button>
+        <button type="button" onclick="location.href='/'">❌ Mégse</button>
+      </form>
+    <% } else { %>
+      <h2>➕ Új laptop hozzáadása</h2>
+      <form action="/add-laptop" method="POST">
+        <label>Modell: <input type="text" name="model" required></label><br>
+        <label>Gyártó: <input type="text" name="manufacturer" required></label><br>
+        <label>Processzor (CPU): <input type="text" name="cpu" required></label><br>
+        <label>RAM (GB): <input type="number" name="ram_gb" required></label><br>
+        <label>Tárhely (GB): <input type="number" name="storage_gb" required></label><br>
+        <label><input type="checkbox" name="has_gpu"> Dedikált GPU</label><br>
+        <label>Megjelenés dátuma: <input type="date" name="release_date"></label><br>
+        <label>Leírás: <textarea name="description"></textarea></label><br>
+        <button type="submit">Laptop hozzáadása</button>
+      </form>
+    <% } %>
+  </div>
+
+  <div class="laptop-list">
+    <h2>Laptopok listája</h2>
+
+    <% 
+      let list = [];
+      if (typeof laptops !== 'undefined' && Array.isArray(laptops)) list = laptops;
+      else if (typeof laptop !== 'undefined' && laptop) list = [laptop];
+    %>
+
+    <% if (list.length === 0) { %>
+      <p>Nincs laptop az adatbázisban.</p>
+    <% } else { %>
+      <% list.forEach(lp => { %>
+        <div class="laptop-item">
+          <strong>Modell:</strong> <%= lp.model %> |
+          <strong>Gyártó:</strong> <%= lp.manufacturer %> |
+          <strong>CPU:</strong> <%= lp.cpu %> |
+          <strong>RAM:</strong> <%= lp.ram_gb %> GB |
+          <strong>Tárhely:</strong> <%= lp.storage_gb %> GB |
+          <strong>GPU:</strong> 
+          <span class="gpu <%= lp.has_gpu ? 'yes' : 'no' %>" onclick="toggleGpu(<%= lp.id %>)">
+            <%= lp.has_gpu ? 'Van' : 'Nincs' %>
+          </span> |
+          <strong>Megjelenés dátuma:</strong> <%= lp.release_date ? new Date(lp.release_date).toISOString().split('T')[0] : 'N/A' %> |
+          <strong>Leírás:</strong> <%= lp.description || 'N/A' %>
+          <form action="/delete-laptop" method="POST" style="display:inline">
+            <input type="hidden" name="id" value="<%= lp.id %>">
+            <button type="submit">Törlés</button>
+          </form>
+          <form action="/edit-laptop" method="POST" style="display:inline">
+            <input type="hidden" name="id" value="<%= lp.id %>">
+            <button type="submit">Módosítás</button>
+          </form>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <script>
+    async function toggleGpu(id) {
+      const res = await fetch('/toggle-gpu/' + id, { method: 'POST' });
+      if (res.ok) location.reload();
+    }
+  </script>
+
+  <%- include('footer') %>
+</body>
+</html>

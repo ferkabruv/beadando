@@ -1,0 +1,45 @@
+Laptop Webalkalmazás - Használati útmutató
+===========================================
+
+1. Projekt indítása
+------------------
+- Győződj meg róla, hogy Node.js telepítve van a gépeden.
+- A projekt mappájában futtasd:
+    npm install
+- Az alkalmazás indítása:
+    npm run start:dev
+- Alapértelmezett port: http://localhost:3000
+
+2. Főoldal (Laptop lista)
+------------------------
+- A főoldalon láthatod az összes jelenlegi laptopot.
+- Információk: modell, gyártó, CPU, RAM, tárhely, dedikált GPU, megjelenés dátuma, leírás.
+- Dedikált GPU státuszát a "Van/Nincs" feliratokra kattintva tudod kapcsolni.
+
+3. Új laptop hozzáadása
+----------------------
+- A "Új laptop hozzáadása" űrlap kitöltésével.
+- Kötelező mezők: modell, gyártó, CPU, RAM, tárhely.
+- Opcionális: dedikált GPU (checkbox), megjelenés dátuma, leírás.
+- Küldés után a főoldalra irányít vissza az alkalmazás.
+
+4. Laptop szerkesztése
+---------------------
+- A "Módosítás" gomb megnyomásával szerkesztheted a kiválasztott laptopot.
+- Az űrlap kitöltése után a "Mentés" gomb frissíti az adatokat.
+- "Mégse" gomb visszavisz a főoldalra módosítás nélkül.
+
+5. Laptop törlése
+-----------------
+- A "Törlés" gomb eltávolítja az adott laptopot az adatbázisból.
+- Művelet végén a főoldal frissül.
+
+6. GPU státusz kapcsolása
+------------------------
+- A GPU oszlopban a "Van/Nincs" feliratra kattintva lehet váltani a dedikált GPU státuszát.
+- A művelet azonnal frissíti az állapotot a főoldalon.
+
+7. Megjegyzés
+-------------
+- A dátumokat YYYY-MM-DD formátumban lehet megadni.
+- A RAM és tárhely mezők csak számokat fogadnak el.

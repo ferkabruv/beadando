@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop API Dokumentáció</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 2rem; background: #f9f9f9; color: #333; }
+  h1 { color: #222; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+  th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+  th { background-color: #eee; }
+  code { background: #eee; padding: 2px 4px; border-radius: 3px; }
+  pre { background: #eee; padding: 1rem; border-radius: 5px; overflow-x: auto; }
+</style>
+</head>
+<body>
+
+<h1>Laptop Webalkalmazás API Dokumentáció</h1>
+
+<h2>Általános információk</h2>
+<ul>
+  <li><strong>Alap URL:</strong> <code>/</code></li>
+  <li><strong>Verzió:</strong> 1.0</li>
+  <li><strong>Hitelesítés:</strong> Nincs</li>
+</ul>
+
+<h2>Végpontok</h2>
+
+<h3>1. GET /</h3>
+<p>Az összes laptop listázása, az <code>index.ejs</code> sablont rendereli.</p>
+
+<h4>Request</h4>
+<pre>GET /</pre>
+
+<h4>Response (EJS)</h4>
+<pre>
+{
+  laptops: [ { id, model, manufacturer, cpu, ram_gb, storage_gb, has_gpu, release_date, description }, ... ],
+  title: "Laptopok listája"
+}
+</pre>
+
+<hr>
+
+<h3>2. POST /add-laptop</h3>
+<p>Új laptop hozzáadása az adatbázishoz, majd visszairányítás a főoldalra.</p>
+
+<h4>Request body (application/x-www-form-urlencoded)</h4>
+<pre>
+{
+  model: string,
+  manufacturer: string,
+  cpu: string,
+  ram_gb: number,
+  storage_gb: number,
+  has_gpu?: "on",
+  release_date?: string (yyyy-mm-dd),
+  description?: string
+}
+</pre>
+
+<h4>Response</h4>
+<pre>302 Redirect: /</pre>
+
+<hr>
+
+<h3>3. POST /delete-laptop</h3>
+<p>Laptop törlése ID alapján.</p>
+
+<h4>Request body</h4>
+<pre>
+{
+  id: number
+}
+</pre>
+
+<h4>Response</h4>
+<pre>302 Redirect: /</pre>
+
+<hr>
+
+<h3>4. POST /toggle-gpu/:id</h3>
+<p>Dedikált GPU státuszának kapcsolása az adott laptopnál.</p>
+
+<h4>Request paraméter</h4>
+<pre>:id = laptop ID</pre>
+
+<h4>Response JSON</h4>
+<pre>
+{ "ok": true }
+</pre>
+
+<hr>
+
+<h3>5. POST /edit-laptop</h3>
+<p>Laptop szerkesztő űrlap betöltése, az <code>edit.ejs</code> sablont rendereli.</p>
+
+<h4>Request body</h4>
+<pre>
+{ id: number }
+</pre>
+
+<h4>Response (EJS)</h4>
+<pre>
+{
+  laptop: { id, model, manufacturer, cpu, ram_gb, storage_gb, has_gpu, release_date, description },
+  title: "Laptop módosítása"
+}
+</pre>
+
+<hr>
+
+<h3>6. POST /update-laptop</h3>
+<p>Laptop adatok frissítése az adatbázisban, majd visszairányítás a főoldalra.</p>
+
+<h4>Request body</h4>
+<pre>
+{
+  id: number,
+  model: string,
+  manufacturer: string,
+  cpu: string,
+  ram_gb: number,
+  storage_gb: number,
+  has_gpu?: "on",
+  release_date?: string,
+  description?: string
+}
+</pre>
+
+<h4>Response</h4>
+<pre>302 Redirect: /</pre>
+
+</body>
+</html>

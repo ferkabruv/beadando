@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: #ffd166;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+h2 {
+  color: #fff;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.3rem;
+}
+
+.form-container {
+  background: #1e1e1e;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.form-container label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background-color: #2b2b2b;
+  color: #fff;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ffd166;
+}
+
+button {
+  background-color: #ffd166;
+  color: #222;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background-color: #ffdb4d;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(255, 209, 102, 0.3);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.laptop-list {
+  background: #1b1b1b;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 900px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+}
+
+.laptop-item {
+  background: #222;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.laptop-item strong {
+  color: #ffd166;
+}
+
+.gpu {
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.gpu.yes {
+  background-color: #3a9d23;
+  color: #fff;
+}
+
+.gpu.no {
+  background-color: #a12b2b;
+  color: #fff;
+}
+footer {
+  background-color: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  width: 100%;
+  max-width: 900px;
+  border-top: 1px solid #333;
+  border-radius: 0 0 12px 12px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  .form-container,
+  .laptop-list {
+    padding: 1rem;
+  }
+
+  .laptop-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  button {
+    width: 100%;
+  }
+}
